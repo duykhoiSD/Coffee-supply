@@ -1,0 +1,68 @@
+# ===============================
+# SERVER CONFIGURATION
+# ===============================
+server:
+  port: 8081 # Đổi thành 8081 để nhường cổng 8080 cho API Gateway
+
+# ===============================
+# SPRING CONFIGURATION
+# ===============================
+spring:
+  application:
+    name: product-service # Tên này sẽ dùng để đăng ký lên Eureka và Gateway gọi tới (lb://PRODUCT-SERVICE)
+
+  # -----------------------------
+  # DATABASE CONFIG (POSTGRESQL)
+  # -----------------------------
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Product-order
+    username: postgres
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+    # HikariCP Connection Pool
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  # -----------------------------
+  # JPA & HIBERNATE CONFIG
+  # -----------------------------
+  jpa:
+    show-sql: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 1000
+
+  # -----------------------------
+  # FLYWAY MIGRATION
+  # -----------------------------
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # -----------------------------
+  # JACKSON JSON FORMAT
+  # -----------------------------
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Ho_Chi_Minh
+
+# ===============================
+# EUREKA CLIENT CONFIGURATION
+# ===============================
+eureka:
+  client:
+    service-url:
+      defaultZone: https://microservice-6dyb.onrender.com/eureka # Trỏ tới Eureka Server
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
